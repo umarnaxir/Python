@@ -1,0 +1,12 @@
+/* Loaded after calculator.css. It only changes the colors. */
+:root {
+  --app: #18191b;
+  --text: #ffffff;
+  --muted: #b4b6bb;
+  --key: #2f3037;
+  --key-text: #2fd06c;
+  --tool: #56575a;
+  --green: #0b7a38;
+  --equals: #0b7a38;
+}
+.st-key-keypad button:hover { filter: brightness(1.15); }

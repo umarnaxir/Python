@@ -1,0 +1,68 @@
+:root {
+  --page: #bef5bb;
+  --app: #f7f9fc;
+  --shadow: rgb(12 84 33 / 0.3);
+  --text: #26282c;
+  --muted: #5d6168;
+  --key: #ffffff;
+  --key-text: #35383d;
+  --tool: #ffffff;
+  --green: #1d9350;
+  --equals: #07863a;
+}
+
+/* The green circle behind the calculator */
+@media (min-width: 640px) {
+  [data-testid="stMain"] {
+    background: radial-gradient(circle at 50% 55%, #1c8f2f 0 min(38vw, 390px), transparent calc(min(38vw, 390px) + 1px)) var(--page);
+  }
+}
+[data-testid="stMainBlockContainer"] { max-width: 390px; }
+
+/* History and dark mode buttons */
+.st-key-tools { flex-wrap: nowrap; }
+.st-key-tools button { background: transparent; border: 0; color: var(--text); }
+
+/* Screen */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(5rem, calc(44dvh - 10rem), 13rem);
+  padding: 0 0.25rem 1rem;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.screen .expression { font-size: 1.25rem; color: var(--muted); }
+.screen .answer { font-size: 2.25rem; font-weight: 600; line-height: 1.25; color: var(--text); }
+.screen .answer.long { font-size: 1.5rem; }
+
+/* Keypad: 4 equal columns */
+.st-key-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: clamp(3rem, 9dvh, 4.75rem);
+  gap: 0.75rem;
+}
+.st-key-keypad > * { width: 100%; height: 100%; }
+.st-key-keypad .stButton, .st-key-keypad button { width: 100%; height: 100%; }
+.st-key-keypad button {
+  border: 0;
+  border-radius: 16px;
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 1px 4px rgb(20 30 25 / 0.12);
+  touch-action: manipulation;
+}
+.st-key-keypad button p { font-size: 1.5rem; font-weight: 500; }
+.st-key-keypad button:hover { filter: brightness(0.95); color: var(--key-text); }
+.st-key-keypad button:active { transform: scale(0.95); }
+.st-key-keypad .st-key-key_clear button,
+.st-key-keypad .st-key-key_back button { background: var(--tool); color: var(--muted); }
+.st-key-keypad button[kind="primary"],
+.st-key-keypad button[kind="primary"]:hover { background: var(--green); color: #fff; }
+.st-key-keypad .st-key-key_equals { grid-row: span 2; }
+.st-key-keypad .st-key-key_equals button {
+  background: var(--equals);
+  box-shadow: 0 8px 20px rgb(7 134 58 / 0.4);
+}

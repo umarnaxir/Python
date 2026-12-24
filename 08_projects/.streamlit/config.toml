@@ -1,0 +1,19 @@
+# Settings for all the browser apps
+
+[theme]
+base = "light"
+primaryColor = "#7452e8"
+textColor = "#1f1d2b"
+baseRadius = "large"
+font = "Poppins:https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+headingFont = "Playfair Display:https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&display=swap"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+# Show changes in the browser as soon as you save a file
+runOnSave = true

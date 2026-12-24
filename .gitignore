@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+
+# Personal data saved by the projects
+08_projects/*.json
