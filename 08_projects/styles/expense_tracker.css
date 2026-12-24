@@ -39,7 +39,12 @@
   width: 2.75rem;
   height: 2.75rem;
   border-radius: 14px;
-  font-size: 1.25rem;
+  /* This font turns a word like "restaurant" into an icon */
+  font-family: "Material Symbols Rounded";
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
 }
 .item .words { flex: 1 1 0; min-width: 0; }
 .item .money { flex: none; max-width: 48%; font-weight: 600; font-size: 0.9375rem; text-align: right; overflow-wrap: anywhere; }

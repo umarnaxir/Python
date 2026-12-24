@@ -165,18 +165,14 @@ with st.container(key="tools", horizontal=True, horizontal_alignment="distribute
         on_click=change_theme,
     )
 
-# The small line shows the sum, the big line shows the answer
+# While you type, the big line shows the whole sum.
+# The answer comes only after "=", then the sum moves to the small line.
 expression, answer = "", as_text(memory.tokens) or "0"
 if memory.error:
     expression, answer = answer, memory.error
 elif memory.finished:
     expression = memory.history[0].split(" = ")[0]
     answer = "= " + answer
-elif len(memory.tokens) >= 3 and ends_with_number():
-    try:
-        expression, answer = answer, "= " + with_commas(solve(memory.tokens))
-    except (ZeroDivisionError, OverflowError):
-        pass  # wait until the user presses "="
 
 size = "long" if len(answer) > 14 else ""
 st.html(

@@ -21,22 +21,22 @@ from style import load_css
 BUDGET_FILE = Path(__file__).parent / "budgets.json"
 MAX_AMOUNT = 999_999_999.0
 
-# name: (picture, color)
+# name: (icon, color). Find more icon names at https://fonts.google.com/icons
 CATEGORIES = {
     "expense": {
-        "food": ("🍔", "#f2710c"),
-        "groceries": ("🛒", "#2a9d5c"),
-        "travel": ("🚕", "#2389e0"),
-        "shopping": ("👕", "#d6409f"),
-        "bills": ("💡", "#d9a300"),
-        "health": ("💊", "#d9363e"),
-        "other": ("📦", "#7452e8"),
+        "food": ("restaurant", "#f2710c"),
+        "groceries": ("shopping_cart", "#2a9d5c"),
+        "travel": ("directions_car", "#2389e0"),
+        "shopping": ("shopping_bag", "#d6409f"),
+        "bills": ("receipt_long", "#b07d00"),
+        "health": ("medication", "#d9363e"),
+        "other": ("category", "#7452e8"),
     },
     "income": {
-        "salary": ("💼", "#2a9d5c"),
-        "freelance": ("💻", "#2389e0"),
-        "gift": ("🎁", "#d6409f"),
-        "other": ("📦", "#7452e8"),
+        "salary": ("work", "#2a9d5c"),
+        "freelance": ("laptop_mac", "#2389e0"),
+        "gift": ("redeem", "#d6409f"),
+        "other": ("category", "#7452e8"),
     },
 }
 
@@ -50,8 +50,8 @@ def money(amount):
 
 
 def look(kind, category):
-    """Return the picture and color of a category."""
-    return CATEGORIES[kind].get(category, ("🏷️", "#6a6775"))
+    """Return the icon and color of a category."""
+    return CATEGORIES[kind].get(category, ("sell", "#6a6775"))
 
 
 def month_name(month):
@@ -79,7 +79,7 @@ def save_budgets(budgets):
 def item_html(kind, category, title, subtitle, right):
     icon, color = look(kind, category)
     return (
-        f'<div class="item"><div class="icon" style="background:{color}22">{icon}</div>'
+        f'<div class="item"><div class="icon" style="color:{color};background:{color}1f" aria-hidden="true">{icon}</div>'
         f'<div class="words"><div class="name">{escape(title)}</div>'
         f'<div class="small">{escape(subtitle)}</div></div>'
         f'<div class="money">{right}</div></div>'
@@ -114,7 +114,7 @@ def transaction_window(index=None):
     category = st.selectbox(
         "Category", names,
         index=names.index(old["category"]) if old and old["category"] in names else 0,
-        format_func=lambda name: f"{look(kind, name)[0]} {name.capitalize()}",
+        format_func=str.capitalize,
     )
     day = st.date_input("Date", date.fromisoformat(old["date"]) if old else "today", required=True)
     note = st.text_input("Note (optional)", old.get("note", ""), max_chars=80).strip()
@@ -290,5 +290,5 @@ with st.container(key="nav", horizontal=True):
 
 
 # ---------- TRY IT YOURSELF ----------
-# 1. Add a new category, like "education", with its own picture and color.
+# 1. Add a new category, like "education", with its own icon and color.
 # 2. On the Home page, add a text_input to search in the notes.

@@ -6,6 +6,7 @@
 /* The app: full screen on a phone, a rounded card on a bigger screen */
 [data-testid="stMainBlockContainer"] {
   max-width: 480px;
+  flex-shrink: 0; /* the background grows with the list */
   min-height: 100dvh;
   padding: 3.75rem 1.125rem 1rem;
   background: var(--app);
@@ -15,7 +16,6 @@
 @media (min-width: 640px) {
   [data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] { min-height: 32rem; }
   [data-testid="stMainBlockContainer"] {
-    flex-shrink: 0; /* the card grows with the list */
     min-height: 0;
     margin: 4rem auto 2rem;
     padding: 1.5rem 1.5rem 1rem;
